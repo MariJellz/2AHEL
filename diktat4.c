@@ -9,7 +9,6 @@ void dump(char *wort) {
     printf("\n");
 }
 
-// Eigene Funktion umbenannt, um Konflikte mit der Standardbibliothek zu vermeiden
 int my_strlen(char *wort) {
     int sz = 0;
     // 'int' vor sz entfernt, damit die äußere Variable hochgezählt wird
@@ -31,13 +30,27 @@ char* init(int sz, char c) {
     
     return wort;
 }
+ 
+int check(char *wort1, char *wort2, char c) {
+    for (int i = 0; wort1[i] != '\0'; i++) {
+        if (wort1[i] == c) {
+            wort2[i] = c;
+        }
+    }
+    return 0;
+}
 
 int main(int argc, char *argv[]) {
     char *wort1 = "WORT";
-    // Sternchen (*) hinzugefügt: init gibt einen Zeiger (char*) zurück
     char *wort2 = init(my_strlen(wort1), '?'); 
-
+    
     dump(wort2);
+    check(wort1, wort2, 'O');
+    dump(wort2);
+    check(wort1, wort2, 'X');
+    dump(wort2);
+    
+    
     free(wort2);
 
     return 0;
