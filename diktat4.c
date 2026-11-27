@@ -32,12 +32,32 @@ char* init(int sz, char c) {
 }
  
 int check(char *wort1, char *wort2, char c) {
-    for (int i = 0; wort1[i] != '\0'; i++) {
+
+    if (my_strlen(wort1) != my_strlen(wort2) || my_strlen(wort1) == 0) {
+        return -1;
+    } 
+    for (int i = 0; wort1[i] != '\0'; i++) {  
         if (wort1[i] == c) {
             wort2[i] = c;
         }
     }
     return 0;
+}
+
+char normalize(char c) {
+
+    if (!is_lower(c) && !is_upper(c)) {     // !(is_upper(c) || !is_lower(c)) -> demorgen
+        return -1;
+    } 
+    return c + ('a' - 'A');
+}
+
+int is_upper(char c) {
+    return (c >= 'A' && c <= 'Z'); 
+}
+
+int is_lower(char c) {
+    return (c >= 'a' && c <= 'z');
 }
 
 int main(int argc, char *argv[]) {
@@ -50,8 +70,8 @@ int main(int argc, char *argv[]) {
     check(wort1, wort2, 'X');
     dump(wort2);
     
-    
     free(wort2);
+
 
     return 0;
 }
