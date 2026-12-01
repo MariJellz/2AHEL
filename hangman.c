@@ -59,9 +59,14 @@ char* init(int sz, char c) {
     return wort;
 }
 
-check(struct HangmanWord* hw) {
-    //todo
-    return 0;
+int check(struct HangmanWord* hw) {
+    for (int i = 0; i < strlen(hw->secret); i++) {
+        if (hw->secret[i] != hw->guessed[i]) {
+            return 0;
+        } 
+    return 1;
+    }
+
 }
 
 char ask() {
