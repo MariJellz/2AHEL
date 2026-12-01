@@ -58,15 +58,16 @@ char* init(int sz, char c) {
 }
 
 int main() {
-    struct Handmanword *hw ={
+    struct HangmanWord hw = {
         .secret = "REDBULL4EVER",
-        .guessed = init(strlen(hw.secret), '?');
+        .guessed = init(strlen(hw.secret), '?')
     };
 
     dump(hw.guessed);
     check(&hw, 'E');
+    dump(hw.guessed);
+    
     /*
-    dump(wort2);
     check(wort1, wort2, 'X');
     dump(wort2);
 
