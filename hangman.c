@@ -37,15 +37,17 @@ char normalize(char c) {
         return c;
 }
 
-int check(struct HangmanWord *hw, char c) {
+int reveal(struct HangmanWord *hw, char c) {
     if (strlen(hw->secret) == 0 || strlen(hw->secret) != strlen(hw->guessed))
         return -1;
+    int hits = 0;
     for (int i = 0; hw->secret[i] != '\0'; i++) {
         if (hw->secret[i] == c) {
             hw->guessed[i] = c;
+            hits++;
         }
     }
-    return 0;
+    return hits;
 }
 
 char* init(int sz, char c) {
@@ -57,21 +59,36 @@ char* init(int sz, char c) {
     return wort;
 }
 
+check(struct HangmanWord* hw) {
+    //todo
+    return 0;
+}
+
+char ask() {
+    char c;
+    printf("Gebe ein Buchstaben ein: ");
+    scanf("%c", &c);
+    return c;
+}
+
+
 int main() {
     struct HangmanWord hw = {
         .secret = "REDBULL4EVER",
         .guessed = init(strlen(hw.secret), '?')
     };
-
-    dump(hw.guessed);
-    check(&hw, 'E');
-    dump(hw.guessed);
     
-    /*
-    check(wort1, wort2, 'X');
-    dump(wort2);
+    const int try = 5;
+    
+    char c = '0';
+    for (int i = 0; i < try || !check(&hw);) {
+        dump(hw.guessed);
+        if (reveal(&hw, ask()) == 0) {
+            i++;
+        }  
+    }
 
-    free(wort2);
-*/
+    free(hw.guessed);
+
     return 0;
 }
