@@ -2,20 +2,25 @@
 #include <stdlib.h>
 
 //**textbasierte Bedienung, bei der ich über die Tastatur auswählen kann, was ich machen möchte
-void menu() {
+int menu() {
 
-    printf("Wilkommen, wählen sie eine option\n");
+    printf("Wilkommen, waehlen sie eine option\n");
     printf("[0] : Exit\n");
-    printf("[1] : search contacts\n");
+    printf("[1] : add contact\n");
     printf("[2] : list contacts\n");
     printf("[3] : modify contact\n");
-    printf("[4] : add contact\n");
+    printf("[4] : search contacts\n");
     printf("[5] : remove contact\n");
-
+    printf("Was willst du????\n");
     int auswahl;
     scanf("%d", &auswahl);
 
-}
+    if (auswahl < 0 || auswahl > 5) {
+        printf("Bitte geben sie eine valide Zahl ein");
+        return -1;
+    }
+    return auswahl;
+} 
 //**Zu jeder Person möchte ich zumindest den Vornamen, den Nachnamen und die E-Mail-Adresse hinterlegen können
 struct contact {
     char Vorname[100];
@@ -23,13 +28,53 @@ struct contact {
     char email[100];
 };
 
-void Exit() {
+int Exit() {
     printf("EXIT");
     return -1;
 }
 
 
-dump(contact * c) {
+void dump(struct contact *c) {
+printf("Vorname: %s, Nachname: %s, Email: %s", c->Vorname, c->Nachname, c->email);
+}
+
+void add_contacts(struct contact *c) {
+    
+    struct contact* create_contact() {
+    // Reserviert Speicher für genau 1 Kontakt
+    struct contact *c = malloc(sizeof(struct contact));
+    
+    printf("Vorname: ");
+    scanf("%99s", c->Vorname);
+    printf("Nachname:\n ");
+    scanf("%s", c->Nachname);
+    printf("Email:\n ");
+    scanf("%s", c->email);
+
+    return c; // Gibt den Pointer auf den neuen Kontakt zurück                  //TODO add contacs
+    }
+}
+
+void list_contact(struct contact list[], int count) {
+
+    if (count == 0) {
+        printf("Keine Kontakte gefunden");
+    }
+
+    for (int i = 0; i < count; i++) {
+        dump(&list[i]);
+    }
+}
+
+void remove_contact() {
+
+}
+
+void search_contacts() {
+
+}
+
+void modify_contacts() {
 
 }
 
@@ -40,6 +85,10 @@ dump(contact * c) {
 
 
 
+
+
+
+//crud CREAT READ UPDATE DELETE
 
 
 
@@ -62,13 +111,17 @@ dump(contact * c) {
 int main() {
 
     while (1 == 1) {
-        menu()
+        int wahl = menu();
+        if (wahl == 0) {
+            if (Exit() == -1) {
+                break;
+            }
+        } 
+        if (wahl == 2) {
+            add_contacts()
+        }
     }
-    
 
 
     return 0;
 }
-
-
-
