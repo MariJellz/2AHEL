@@ -1,10 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-//**textbasierte Bedienung, bei der ich über die Tastatur auswählen kann, was ich machen möchte
+struct contact {
+    char Vorname[100];
+    char Nachname[100];
+    char email[100];
+};
+
 int menu() {
-
-    printf("Wilkommen, waehlen sie eine option\n");
+    printf("\nWilkommen, waehlen sie eine option\n");
     printf("[0] : Exit\n");
     printf("[1] : add contact\n");
     printf("[2] : list contacts\n");
@@ -14,114 +19,95 @@ int menu() {
     printf("Was willst du????\n");
     int auswahl;
     scanf("%d", &auswahl);
-
     if (auswahl < 0 || auswahl > 5) {
-        printf("Bitte geben sie eine valide Zahl ein");
+        printf("Bitte geben sie eine valide Zahl ein\n");
         return -1;
     }
     return auswahl;
-} 
-//**Zu jeder Person möchte ich zumindest den Vornamen, den Nachnamen und die E-Mail-Adresse hinterlegen können
-struct contact {
-    char Vorname[100];
-    char Nachname[100];
-    char email[100];
-};
+}
 
 int Exit() {
-    printf("EXIT");
+    printf("EXIT\n");
     return -1;
 }
 
-
 void dump(struct contact *c) {
-printf("Vorname: %s, Nachname: %s, Email: %s", c->Vorname, c->Nachname, c->email);
+    printf("Vorname: %s, Nachname: %s, Email: %s\n", c->Vorname, c->Nachname, c->email);
 }
 
-void add_contacts(struct contact *c) {
-    
-    struct contact* create_contact() {
-    // Reserviert Speicher für genau 1 Kontakt
+struct contact* create_contact() {
     struct contact *c = malloc(sizeof(struct contact));
-    
+    if (c == NULL) {
+        printf("Speicherfehler!\n");
+        return NULL;
+    }
     printf("Vorname: ");
     scanf("%99s", c->Vorname);
-    printf("Nachname:\n ");
-    scanf("%s", c->Nachname);
-    printf("Email:\n ");
-    scanf("%s", c->email);
-
-    return c; // Gibt den Pointer auf den neuen Kontakt zurück                  //TODO add contacs
-    }
+    printf("Nachname: ");
+    scanf("%99s", c->Nachname);
+    printf("Email: ");
+    scanf("%99s", c->email);
+    return c;
 }
 
-void list_contact(struct contact list[], int count) {
+void add_contacts(struct contact **list, int *count) {
+    if (*count >= 100) {
+        printf("Das Adressbuch ist voll!\n");
+        return;
+    }
 
+    struct contact *neuer_kontakt = create_contact();
+    if (neuer_kontakt == NULL) return;
+
+    for (int i = 0; i < *count; i++) {
+        if (strcmp(list[i]->email, neuer_kontakt->email) == 0) {
+            printf("Fehler: Diese E-Mail-Adresse existiert bereits!\n");
+            free(neuer_kontakt);
+            return;
+        }
+    }
+
+    list[*count] = neuer_kontakt;
+    (*count)++;
+    printf("Kontakt hinzugefuegt!\n");
+}
+
+void list_contact(struct contact **list, int count) {
     if (count == 0) {
-        printf("Keine Kontakte gefunden");
+        printf("Keine Kontakte gefunden\n");
+        return;
     }
-
     for (int i = 0; i < count; i++) {
-        dump(&list[i]);
+        dump(list[i]);
     }
 }
 
-void remove_contact() {
+void remove_contact() {}
+void search_contacts() {}
+void modify_contacts() {}
 
-}
-
-void search_contacts() {
-
-}
-
-void modify_contacts() {
-
-}
-
-
-
-
-
-
-
-
-
-
-
-//crud CREAT READ UPDATE DELETE
-
-
-
-//**unkompliziert erfassen können
-
-//**Überblick über sämtliche bisher erfassten Kontakte verschaffen** **einen Kontakt anhand seiner E-Mail-Adresse finden zu können
-//Es sollte auch nicht passieren, dass ich versehentlich zwei Kontakte mit derselben E-Mail-Adresse anlege.
-
-//**bereits vorhandenen Daten einfach korrigieren können. Es kann durchaus vorkommen, dass sich auch ein Nachname ändert
-
-//**Adressbuch entfernen**
-
-//**suche, der gar nicht existiert, sollte mir das Programm eine verständliche Rückmeldung geben** 
-
-//**Nach dem Start des Programms stelle ich mir eine Art Übersicht vor, aus der ich auswählen kann, was ich gerade machen möchte. Sobald ich mit einer Tätigkeit fertig bin, möchte ich wieder zu dieser Übersicht zurückkehren.** 
-
-//**einfach zu bedienen**
-
-//**kleines Computerprogram
 int main() {
+    struct contact *Adressbuch[100];
+    int anzahl = 0;
 
-    while (1 == 1) {
+    while (1) {
         int wahl = menu();
         if (wahl == 0) {
             if (Exit() == -1) {
                 break;
             }
-        } 
+        }
+        if (wahl == 1) {
+            add_contacts(Adressbuch, &anzahl);
+        }
         if (wahl == 2) {
-            add_contacts()
+            list_contact(Adressbuch, anzahl);
         }
     }
 
+    for (int i = 0; i < anzahl; i++) {
+        free(Adressbuch[i]);
+    }
 
     return 0;
 }
