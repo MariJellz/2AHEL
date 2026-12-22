@@ -84,7 +84,49 @@ void list_contact(struct contact **list, int count) {
 
 void remove_contact() {}
 void search_contacts() {}
-void modify_contacts() {}
+
+void modify_contacts(struct contact **list, int count) {
+    if (count == 0) {
+        printf("Keine Kontakte vorhanden.\n");
+        return;
+    }
+
+    char such_email[100];
+    printf("E-Mail des zu bearbeitenden Kontakts: ");
+    scanf("%99s", such_email);
+
+    for (int i = 0; i < count; i++) {
+        if (strcmp(list[i]->email, such_email) == 0) {
+            printf("Kontakt gefunden: ");
+            dump(list[i]);
+
+            printf("Neuer Vorname: ");
+            scanf("%99s", list[i]->Vorname);
+
+            printf("Neuer Nachname: ");
+            scanf("%99s", list[i]->Nachname);
+
+            char neue_email[100];
+            printf("Neue Email: ");
+            scanf("%99s", neue_email);
+
+            // Prüfen, ob die neue E-Mail schon bei einem ANDEREN Kontakt existiert
+            for (int j = 0; j < count; j++) {
+                if (i != j && strcmp(list[j]->email, neue_email) == 0) {
+                    printf("Fehler: Diese E-Mail wird bereits verwendet! E-Mail bleibt unveraendert.\n");
+                    return;
+                }
+            }
+
+            strcpy(list[i]->email, neue_email);
+            printf("Kontakt erfolgreich aktualisiert!\n");
+            return;
+        }
+    }
+
+    printf("Kein Kontakt mit dieser E-Mail gefunden.\n");
+}
+
 
 int main() {
     struct contact *Adressbuch[100];
@@ -102,6 +144,9 @@ int main() {
         }
         if (wahl == 2) {
             list_contact(Adressbuch, anzahl);
+        }
+        if (wahl == 3) {
+            modify_contacts(Adressbuch,anzahl);
         }
     }
 
